@@ -18,3 +18,7 @@ Mobile-responsive online ordering and catalog web application built for **Kamala
 - **Backend:** Python FastAPI REST API with JWT role-based authentication
 - **Database:** PostgreSQL schema tracking medicine batches, expiry dates, stock levels, and order lifecycles
 - **Testing & Security:** Automated `pytest` suite covering checkout integrity and OWASP Top 10 hardening
+
+## Payment Architecture & Known Limitations
+- **Primary Checkout Flow:** Orders dispatch directly to the pharmacy's WhatsApp (`+91 83083 36602`) for SIM-verified customer confirmation and Pay on Delivery with zero gateway fees.
+- **UPI QR Limitation:** The storefront currently references a personal (`P2P`) VPA rather than a registered NPCI merchant (`P2M`) gateway, so mobile UPI apps restrict direct web-intent QR execution.
